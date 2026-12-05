@@ -19,11 +19,11 @@
 </script>
 
 <h1>To-dos</h1>
-<a href="/done">See done</a>
+<a href="/done" class="pure-button">See done</a>
 
-<form onsubmit={addTodo}>
+<form class="pure-form" onsubmit={addTodo}>
 	<input bind:value={text} placeholder="New todo" required />
-	<button>Add</button>
+	<button class="pure-button pure-button-primary">Add</button>
 </form>
 
 <TodoList todos={data.todos} onDone={markDone} />

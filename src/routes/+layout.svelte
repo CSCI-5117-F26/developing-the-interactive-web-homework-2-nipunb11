@@ -19,7 +19,23 @@
 </svelte:head>
 
 {#if $session.data}
-	<nav><a href="/" onclick={logout}>Log out</a></nav>
+	<nav class="pure-menu pure-menu-horizontal">
+		<a href="/" class="pure-menu-link" onclick={logout}>Log out</a>
+	</nav>
 {/if}
 
-{@render children()}
+<main>
+	{@render children()}
+</main>
+
+<style>
+	nav {
+		text-align: right;
+		border-bottom: 1px solid #fbf9f9;
+	}
+	main {
+		max-width: 40rem;
+		margin: 0 auto;
+		padding: 1rem;
+	}
+</style>

@@ -7,4 +7,4 @@
 </script>
 
 <h1>to do app</h1>
-<button onclick={signIn}>Sign in with GitHub</button>
+<button class="pure-button pure-button-primary" onclick={signIn}>Sign in with GitHub</button>
