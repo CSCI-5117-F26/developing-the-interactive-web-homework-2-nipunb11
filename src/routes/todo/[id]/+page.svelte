@@ -19,19 +19,17 @@
 	}
 </script>
 
-<a href="/todos" class="pure-button">Back</a>
-
-<h1>Todo</h1>
+<div class="header">
+	<h1>Todo</h1>
+	<a href="/todos" class="pure-button">Back</a>
+</div>
 <div class="pure-form">
 	<textarea class="pure-input-1" bind:value={text} oninput={() => (saved = false)} rows="8"></textarea>
 </div>
 
 <p>
-	<button class="pure-button pure-button-primary" onclick={save}>Save</button>
-	{#if data.todo.done}
-		<span>Done</span>
-	{:else}
-		<button class="pure-button" onclick={() => update({ done: true })}>Mark done</button>
-	{/if}
-	{#if saved}<span>Saved!</span>{/if}
+	<button class="pure-button pure-button-primary" onclick={save}>{saved ? 'Saved' : 'Save'}</button>
+	<button class="pure-button" onclick={() => update({ done: !data.todo.done })}>
+		{data.todo.done ? 'Mark not done' : 'Mark done'}
+	</button>
 </p>

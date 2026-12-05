@@ -18,8 +18,10 @@
 	}
 </script>
 
-<h1>To-dos</h1>
-<a href="/done" class="pure-button">See done</a>
+<div class="header">
+	<h1>To-dos</h1>
+	<a href="/done" class="pure-button">See done</a>
+</div>
 
 <form class="pure-form" onsubmit={addTodo}>
 	<input bind:value={text} placeholder="New todo" required />
@@ -27,3 +29,14 @@
 </form>
 
 <TodoList todos={data.todos} onDone={markDone} />
+
+<style>
+	form {
+		display: flex;
+		gap: 0.5em;
+		margin-bottom: 1em;
+	}
+	input {
+		flex: 1;
+	}
+</style>

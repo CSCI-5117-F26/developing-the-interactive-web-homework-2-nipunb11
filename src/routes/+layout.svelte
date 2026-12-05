@@ -38,4 +38,10 @@
 		margin: 0 auto;
 		padding: 1rem;
 	}
+	/* title on the left, button on the right */
+	:global(.header) {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
 </style>

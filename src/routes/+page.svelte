@@ -6,5 +6,14 @@
 	}
 </script>
 
-<h1>to do app</h1>
-<button class="pure-button pure-button-primary" onclick={signIn}>Sign in with GitHub</button>
+<div class="splash">
+	<h1>to do app</h1>
+	<button class="pure-button pure-button-primary" onclick={signIn}>Sign in with GitHub</button>
+</div>
+
+<style>
+	.splash {
+		text-align: center;
+		margin-top: 20vh;
+	}
+</style>
