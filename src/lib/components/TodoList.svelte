@@ -1,19 +1,28 @@
 <script lang="ts">
 	import type { Todo } from '#lib/types.ts';
 
-	let { todos }: { todos: Todo[] } = $props();
+	let { todos, onDone }: { todos: Todo[]; onDone?: (id: string) => void } = $props();
 </script>
 
 <ul>
 	{#each todos as todo (todo._id.$oid)}
-		<li><a href="/todo/{todo._id.$oid}">{todo.text}</a></li>
+		<li>
+			{#if onDone}
+				<input type="checkbox" onchange={() => onDone(todo._id.$oid)} />
+			{/if}
+			<a href="/todo/{todo._id.$oid}">{todo.text}</a>
+		</li>
 	{/each}
 </ul>
 
 <style>
+	li {
+		display: flex;
+		gap: 0.5em;
+	}
 	/* keep long todos to one line */
 	a {
-		display: block;
+		min-width: 0;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;

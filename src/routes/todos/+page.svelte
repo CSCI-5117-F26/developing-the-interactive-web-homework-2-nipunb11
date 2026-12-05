@@ -1,10 +1,29 @@
 <script lang="ts">
+	import { invalidateAll } from '$app/navigation';
 	import TodoList from '#lib/components/TodoList.svelte';
 
 	let { data } = $props();
+	let text = $state('');
+
+	async function addTodo(e: SubmitEvent) {
+		e.preventDefault();
+		await fetch('/todos', { method: 'POST', body: JSON.stringify({ text }) });
+		text = '';
+		await invalidateAll();
+	}
+
+	async function markDone(id: string) {
+		await fetch(`/todo/${id}`, { method: 'PATCH', body: JSON.stringify({ done: true }) });
+		await invalidateAll();
+	}
 </script>
 
 <h1>To-dos</h1>
 <a href="/done">See done</a>
 
-<TodoList todos={data.todos} />
+<form onsubmit={addTodo}>
+	<input bind:value={text} placeholder="New todo" required />
+	<button>Add</button>
+</form>
+
+<TodoList todos={data.todos} onDone={markDone} />
