@@ -10,7 +10,7 @@
 			{#if onDone}
 				<input type="checkbox" onchange={() => onDone(todo._id.$oid)} />
 			{/if}
-			<a href="/todo/{todo._id.$oid}">{todo.text}</a>
+			<a href="/todo/{todo._id.$oid}" class:done={todo.done}>{todo.text}</a>
 		</li>
 	{/each}
 </ul>
@@ -26,5 +26,9 @@
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+	}
+	.done {
+		text-decoration: line-through;
+		color: gray;
 	}
 </style>
