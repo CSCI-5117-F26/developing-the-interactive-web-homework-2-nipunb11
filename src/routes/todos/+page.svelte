@@ -16,6 +16,20 @@
 		await fetch(`/todo/${id}`, { method: 'PATCH', body: JSON.stringify({ done: true }) });
 		await invalidateAll();
 	}
+
+	let categoryName = $state('');
+
+	async function addCategory(e: SubmitEvent) {
+		e.preventDefault();
+		await fetch('/categories', { method: 'POST', body: JSON.stringify({ name: categoryName }) });
+		categoryName = '';
+		await invalidateAll();
+	}
+
+	async function deleteCategory(id: string) {
+		await fetch(`/categories/${id}`, { method: 'DELETE' });
+		await invalidateAll();
+	}
 </script>
 
 <div class="header">
@@ -29,6 +43,21 @@
 </form>
 
 <TodoList todos={data.todos} onDone={markDone} />
+
+<h2>Categories</h2>
+<ul>
+	{#each data.categories as category (category._id.$oid)}
+		<li>
+			<a href="/todos/{category._id.$oid}">{category.name}</a>
+			<button onclick={() => deleteCategory(category._id.$oid)}>Delete</button>
+		</li>
+	{/each}
+</ul>
+
+<form class="pure-form" onsubmit={addCategory}>
+	<input bind:value={categoryName} placeholder="New category" required />
+	<button class="pure-button">Add category</button>
+</form>
 
 <style>
 	form {
