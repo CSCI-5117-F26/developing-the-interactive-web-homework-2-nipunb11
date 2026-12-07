@@ -25,6 +25,18 @@
 </div>
 <div class="pure-form">
 	<textarea class="pure-input-1" bind:value={text} oninput={() => (saved = false)} rows="8"></textarea>
+	<label>
+		Category
+		<select
+			value={data.todo.category_id ?? ''}
+			onchange={(e) => update({ category_id: e.currentTarget.value })}
+		>
+			<option value="">None</option>
+			{#each data.categories as category (category._id.$oid)}
+				<option value={category._id.$oid}>{category.name}</option>
+			{/each}
+		</select>
+	</label>
 </div>
 
 <p>
