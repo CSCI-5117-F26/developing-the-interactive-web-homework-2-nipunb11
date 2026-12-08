@@ -45,14 +45,16 @@
 <TodoList todos={data.todos} onDone={markDone} />
 
 <h2>Categories</h2>
-<ul>
-	{#each data.categories as category (category._id.$oid)}
-		<li>
-			<a href="/todos/{category._id.$oid}">{category.name}</a>
-			<button onclick={() => deleteCategory(category._id.$oid)}>Delete</button>
-		</li>
-	{/each}
-</ul>
+<div class="pure-menu">
+	<ul class="pure-menu-list">
+		{#each data.categories as category (category._id.$oid)}
+			<li class="pure-menu-item">
+				<a href="/todos/{category._id.$oid}" class="pure-menu-link">{category.name}</a>
+				<button class="pure-button" onclick={() => deleteCategory(category._id.$oid)}>Delete</button>
+			</li>
+		{/each}
+	</ul>
+</div>
 
 <form class="pure-form" onsubmit={addCategory}>
 	<input bind:value={categoryName} placeholder="New category" required />
@@ -67,5 +69,16 @@
 	}
 	input {
 		flex: 1;
+	}
+	li {
+		display: flex;
+		align-items: center;
+		border-bottom: 1px solid #eee;
+	}
+	li a {
+		flex: 1;
+	}
+	.pure-menu {
+		margin-bottom: 1em;
 	}
 </style>

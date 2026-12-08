@@ -45,3 +45,10 @@
 		{data.todo.done ? 'Mark not done' : 'Mark done'}
 	</button>
 </p>
+
+<style>
+	label {
+		display: block;
+		margin-top: 1em;
+	}
+</style>
