@@ -34,7 +34,7 @@
 		border-bottom: 1px solid #fbf9f9;
 	}
 	main {
-		max-width: 40rem;
+		max-width: 52rem;
 		margin: 0 auto;
 		padding: 1rem;
 	}

@@ -7,7 +7,7 @@
 </script>
 
 <div class="splash">
-	<h1>to do app</h1>
+	<h1>Nipun's to-do app</h1>
 	<button class="pure-button pure-button-primary" onclick={signIn}>Sign in with GitHub</button>
 </div>
 

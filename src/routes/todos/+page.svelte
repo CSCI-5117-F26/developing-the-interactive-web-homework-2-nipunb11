@@ -32,53 +32,76 @@
 	}
 </script>
 
-<div class="header">
-	<h1>To-dos</h1>
-	<a href="/done" class="pure-button">See done</a>
+<div class="columns">
+	<aside>
+		<h3>Categories</h3>
+		<ul>
+			{#each data.categories as category (category._id.$oid)}
+				<li>
+					<a href="/todos/{category._id.$oid}" class="pure-button">{category.name}</a>
+					<button class="pure-button" onclick={() => deleteCategory(category._id.$oid)}>×</button>
+				</li>
+			{/each}
+		</ul>
+		<form class="pure-form" onsubmit={addCategory}>
+			<input class="pure-input-1" bind:value={categoryName} placeholder="New category" required />
+			<button class="pure-button pure-input-1">Add category</button>
+		</form>
+	</aside>
+
+	<section>
+		<div class="header">
+			<h1>To-dos</h1>
+			<a href="/done" class="pure-button">See done</a>
+		</div>
+
+		<form class="pure-form add-todo" onsubmit={addTodo}>
+			<input bind:value={text} placeholder="New todo" required />
+			<button class="pure-button pure-button-primary">Add</button>
+		</form>
+
+		<TodoList todos={data.todos} onDone={markDone} />
+	</section>
 </div>
-
-<form class="pure-form" onsubmit={addTodo}>
-	<input bind:value={text} placeholder="New todo" required />
-	<button class="pure-button pure-button-primary">Add</button>
-</form>
-
-<TodoList todos={data.todos} onDone={markDone} />
-
-<h2>Categories</h2>
-<div class="pure-menu">
-	<ul class="pure-menu-list">
-		{#each data.categories as category (category._id.$oid)}
-			<li class="pure-menu-item">
-				<a href="/todos/{category._id.$oid}" class="pure-menu-link">{category.name}</a>
-				<button class="pure-button" onclick={() => deleteCategory(category._id.$oid)}>Delete</button>
-			</li>
-		{/each}
-	</ul>
-</div>
-
-<form class="pure-form" onsubmit={addCategory}>
-	<input bind:value={categoryName} placeholder="New category" required />
-	<button class="pure-button">Add category</button>
-</form>
 
 <style>
-	form {
+	.columns {
+		display: flex;
+		gap: 2em;
+	}
+	aside {
+		width: 13em;
+		flex-shrink: 0;
+	}
+	section {
+		flex: 1;
+		min-width: 0;
+	}
+	ul {
+		list-style: none;
+		padding: 0;
+	}
+	li {
+		display: flex;
+		gap: 0.3em;
+		margin-bottom: 0.3em;
+	}
+	aside button.pure-input-1 {
+		margin-top: 0.3em;
+	}
+	/* same width buttons, long names wrap so you see all of it */
+	li a {
+		flex: 1;
+		min-width: 0;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	.add-todo {
 		display: flex;
 		gap: 0.5em;
 		margin-bottom: 1em;
 	}
-	input {
+	.add-todo input {
 		flex: 1;
-	}
-	li {
-		display: flex;
-		align-items: center;
-		border-bottom: 1px solid #eee;
-	}
-	li a {
-		flex: 1;
-	}
-	.pure-menu {
-		margin-bottom: 1em;
 	}
 </style>
